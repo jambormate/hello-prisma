@@ -3,6 +3,12 @@
 
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
+
+//npx prisma db push
+//npx prisma generate
+//npx nest generate resource
+//npx nest g resource (előző rövidítve)
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -10,4 +16,18 @@ generator client {
 
 datasource db {
   provider = "mysql"
+}
+
+model Forecast {
+  id Int @id @default(autoincrement())
+  temp Int
+  weather String
+  
+}
+
+model Location{
+  id Int @id @default(autoincrement())
+  name String
+  lat Decimal
+  lon Decimal
 }
